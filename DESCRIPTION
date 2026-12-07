@@ -23,7 +23,7 @@ Imports:
     base64enc,
     crayon,
     glue,
-    httr2,
+    httr2 (>= 1.1.0),
     jsonlite,
     tibble
 BugReports: https://github.com/hauselin/ollama-r/issues
