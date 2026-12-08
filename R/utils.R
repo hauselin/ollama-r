@@ -45,6 +45,24 @@ test_connection <- function(url = "http://localhost:11434", logical = FALSE) {
 
 
 
+#' Perform a streaming request
+#'
+#' Perform a request with [httr2::req_perform_connection()], passing raw
+#' chunks of the body to `handler` as they arrive. The handler must return
+#' `TRUE` to continue streaming.
+#'
+#' @keywords internal
+perform_stream <- function(req, handler, kb = 1) {
+    resp <- httr2::req_perform_connection(req)
+    on.exit(close(resp))
+    while (!httr2::resp_stream_is_complete(resp)) {
+        x <- httr2::resp_stream_raw(resp, kb = kb)
+        if (!isTRUE(handler(x))) break
+    }
+    close(resp)
+    resp
+}
+
 #' Stream handler helper function
 #'
 #' Function to handle streaming.
