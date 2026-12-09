@@ -152,7 +152,7 @@ generate <- function(model, prompt, suffix = "", images = "", format = list(), s
     env$content <- ""
     env$accumulated_data <- raw()
     wrapped_handler <- function(x) stream_handler(x, env, endpoint)
-    resp <- httr2::req_perform_stream(req, wrapped_handler, buffer_kb = 1)
+    resp <- perform_stream(req, wrapped_handler)
     cat("\n\n")
     resp$body <- env$accumulated_data
 
@@ -275,7 +275,7 @@ chat <- function(model, messages, tools = list(), stream = FALSE, format = list(
     env$content <- ""
     env$accumulated_data <- raw()
     wrapped_handler <- function(x) stream_handler(x, env, endpoint)
-    resp <- httr2::req_perform_stream(req, wrapped_handler, buffer_kb = 1)
+    resp <- perform_stream(req, wrapped_handler)
     cat("\n\n")
     resp$body <- env$accumulated_data
 
@@ -348,7 +348,7 @@ create <- function(model, from, system = NULL, stream = FALSE, endpoint = "/api/
     env$content <- ""
     env$accumulated_data <- raw()
     wrapped_handler <- function(x) stream_handler(x, env, endpoint)
-    resp <- httr2::req_perform_stream(req, wrapped_handler, buffer_kb = 1)
+    resp <- perform_stream(req, wrapped_handler)
     resp$body <- env$accumulated_data
     return(resp)
 }
@@ -597,7 +597,7 @@ pull <- function(name, stream = FALSE, insecure = FALSE, endpoint = "/api/pull",
     env$content <- ""
     env$accumulated_data <- raw()
     wrapped_handler <- function(x) stream_handler(x, env, endpoint)
-    resp <- httr2::req_perform_stream(req, wrapped_handler, buffer_kb = 1)
+    resp <- perform_stream(req, wrapped_handler)
     resp$body <- env$accumulated_data
     return(resp)
 }
@@ -672,7 +672,7 @@ push <- function(name, insecure = FALSE, stream = FALSE, output = c("resp", "jso
     env$content <- ""
     env$accumulated_data <- raw()
     wrapped_handler <- function(x) stream_handler(x, env, endpoint)
-    resp <- httr2::req_perform_stream(req, wrapped_handler, buffer_kb = 1)
+    resp <- perform_stream(req, wrapped_handler)
     resp$body <- env$accumulated_data
 
     # print final message
