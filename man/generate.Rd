@@ -16,6 +16,7 @@ generate(
   stream = FALSE,
   raw = FALSE,
   keep_alive = "5m",
+  timeout = options()$timeout,
   output = c("resp", "jsonlist", "raw", "df", "text", "req", "structured"),
   endpoint = "/api/generate",
   host = NULL,
@@ -45,6 +46,9 @@ generate(
 
 \item{keep_alive}{The time to keep the connection alive. Default is "5m" (5 minutes).}
 
+\item{timeout}{The POST request timeout, in seconds.  Defaults to 'options()$timeout'.  A complex task can easily
+take hours on slower computers.}
+
 \item{output}{A character vector of the output format. Default is "resp". Options are "resp", "jsonlist", "raw", "df", "text", "req" (httr2_request object).}
 
 \item{endpoint}{The endpoint to generate the completion. Default is "/api/generate".}
@@ -60,7 +64,8 @@ A response in the format specified in the output parameter.
 Generate a response for a given prompt
 }
 \examples{
-\dontshow{if (test_connection(logical = TRUE)) (if (getRversion() >= "3.4") withAutoprint else force)(\{ # examplesIf}
+\dontshow{if (test_connection(logical = TRUE)) withAutoprint(\{ # examplesIf}
+ooptions <- options(timeout = 1200)
 # text prompt
 generate("llama3", "The sky is...", stream = FALSE, output = "df")
 # stream and increase temperature
@@ -70,7 +75,9 @@ generate("llama3", "The sky is...", stream = TRUE, output = "text", temperature 
 # something like "image1.png"
 image_path <- file.path(system.file("extdata", package = "ollamar"), "image1.png")
 # use vision or multimodal model such as https://ollama.com/benzie/llava-phi-3
-generate("benzie/llava-phi-3:latest", "What is in the image?", images = image_path, output = "text")
+generate("benzie/llava-phi-3:latest", "What is in the image?", images = image_path,
+          output = "text")
+options(ooptions)
 \dontshow{\}) # examplesIf}
 }
 \references{
