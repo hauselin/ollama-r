@@ -1000,11 +1000,10 @@ ohelp <- function(model = "codegemma:7b", ...) {
 #' model_avail("abc")
 #' model_avail("llama3")
 model_avail <- function(model) {
-    model <- tolower(model)
     models <- sort(list_models("text"))
     exist <- FALSE
     for (m in models) {
-        mm <- tolower(strsplit(m, ":")[[1]][1])
+        mm <- strsplit(m, ":")[[1]][1]
         if (mm == model | m == model) {
             exist <- TRUE
             break
