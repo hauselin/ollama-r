@@ -112,4 +112,11 @@ test_that("structured output", {
 
 })
 
+test_that("generate sends format as a string or a schema", {
+    body_format <- function(f) generate("m", "p", format = f, output = "req")$body$data$format
 
+    expect_equal(body_format("json"), "json")
+    schema <- list(type = "object", properties = list(name = list(type = "string")))
+    expect_equal(body_format(schema), schema)
+    expect_null(body_format(list()))
+})
