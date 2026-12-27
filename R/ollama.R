@@ -109,11 +109,10 @@ generate <- function(model, prompt, suffix = "", images = "", format = list(), s
         stream = stream,
         raw = raw,
         images = images_list,
-        stream = stream,
         keep_alive = keep_alive
     )
 
-    if (length(format) != 0 & inherits(format, "list")) {
+    if ((inherits(format, "list") && length(format) != 0) || (is.character(format) && length(format) == 1)) {
         body_json$format <- format
     }
 
@@ -238,7 +237,7 @@ chat <- function(model, messages, tools = list(), stream = FALSE, format = list(
         keep_alive = keep_alive
     )
 
-    if (length(format) != 0 & inherits(format, "list")) {
+    if ((inherits(format, "list") && length(format) != 0) || (is.character(format) && length(format) == 1)) {
         body_json$format <- format
     }
 
